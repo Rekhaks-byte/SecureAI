@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureAI</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mu:#667085;--ac:#1d4ed8;--bd:#dde3ee;--c-SAFE:#15803d;--c-SUSPICIOUS:#b45309;--c-HIGH-RISK:#c2410c;--c-CRITICAL:#b91c1c}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#18223a;--tx:#e8edf7;--mu:#9aa6bd;--ac:#7aa5ff;--bd:#2a3656;--c-SAFE:#4ade80;--c-SUSPICIOUS:#fbbf24;--c-HIGH-RISK:#fb923c;--c-CRITICAL:#f87171}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;max-width:640px;margin:auto;padding:16px 12px;font-weight:700;font-size:20px}
+header small{display:block;font-weight:400;font-size:13px;color:var(--mu)}
+header button{flex:none;padding:6px 12px;font-size:14px}
+main{max-width:640px;margin:auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+textarea,input[type=text]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:90px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.5}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.seg button{flex:1}.seg button:not(.on){background:transparent;color:var(--ac);border:1px solid var(--ac)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd)}
+nav button{flex:1;border-radius:0;background:transparent;color:var(--mu);padding:14px 4px}nav button.on{color:var(--ac);font-weight:700}
+.score{display:flex;align-items:center;gap:14px}.big{font-size:40px;font-weight:800;line-height:1}
+.lvl{font-weight:700;font-size:18px}.mu{color:var(--mu);font-size:14px;word-break:break-all}
+ul{margin:6px 0;padding-left:20px}.chip{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:2px 10px;margin:2px;font-size:13px}
+.hist{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.err{color:var(--c-CRITICAL)}.hide{display:none}
+.report{border-color:var(--c-CRITICAL)}.report b.t{color:var(--c-CRITICAL)}
+.chips button{padding:6px 12px;font-size:14px;border-radius:99px}.chips button:not(.on){background:transparent;color:var(--ac);border:1px solid var(--ac)}
+details summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0}
+.learn h3{margin:0 0 4px;font-size:16px}.learn p{margin:4px 0;font-size:15px}.learn .spot{color:var(--mu)}
+.mu.wrap{word-break:normal}
+.q{padding:8px 0;border-bottom:1px solid var(--bd)}
+ol{margin:6px 0;padding-left:22px}
+#afterbox li,#qout li{margin:4px 0}
+.fld{display:block;margin:10px 0}.fld span{display:block;margin-bottom:4px}
+.chk{display:block;margin:8px 0;line-height:1.4}.chk input{width:auto;margin-right:6px}
+select,input[type=datetime-local]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea.doc{min-height:230px;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;margin-top:8px}
+</style><link rel="stylesheet" href="design.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f2a44"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SecureAI"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><!-- LOGO-K --><!-- STYLE-N --></head><body>
+<header><div><svg class="alogo" viewBox="0 0 64 64" role="img" aria-label="SecureAI shield protecting people"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6D3A2"/><stop offset="1" stop-color="#8C7444"/></linearGradient></defs><circle class="lg-rip" cx="32" cy="32" r="22" fill="none" stroke="#AB9263" stroke-width="2"/><g class="lg-sh"><path d="M32 6L51 13V32C51 44 43 54 32 58C21 54 13 44 13 32V13Z" fill="url(#lgG)"/><path d="M32 12L45 17V32C45 41 39 49 32 52C25 49 19 41 19 32V17Z" fill="#F6ECDF"/></g><g class="lg-p1"><circle cx="27" cy="27.5" r="3.6" fill="#3a271c"/><path d="M20.5 42.5C20.5 34.5 22.5 32.5 27 32.5C31.5 32.5 33.5 34.5 33.5 42.5Z" fill="#3a271c"/></g><g class="lg-p2"><circle cx="36.5" cy="31.5" r="2.8" fill="#AB9263"/><path d="M32 42.5C32 37 33.5 35.5 36.5 35.5C39.5 35.5 41 37 41 42.5Z" fill="#AB9263"/></g></svg>SecureAI<small>Check links, messages, QR codes and Android apps for scam risk</small></div>
+ <button class="alt" id="theme" type="button">Dark</button></header>
+<main>
+<section id="p-scan">
+<div id="bento">
+<div class="hd"><small>Namaste</small><h2>Stay one step ahead</h2></div>
+<div class="hero" aria-hidden="true"><svg viewBox="0 0 240 150"><defs><linearGradient id="hgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6D3A2"/><stop offset="1" stop-color="#8C7444"/></linearGradient></defs>
+<ellipse cx="120" cy="146" rx="108" ry="8" fill="#d9c8b2" opacity=".6"/>
+<circle class="hr-rip" cx="140" cy="80" r="40" fill="none" stroke="#AB9263" stroke-width="2" opacity=".35"/>
+<g class="hr-a">
+<path d="M22 150C22 114 40 101 70 101C100 101 118 114 118 150Z" fill="#3a271c"/>
+<path d="M60 101L70 117L80 101Z" fill="#b98560"/>
+<rect x="63" y="84" width="14" height="20" rx="6" fill="#b98560"/>
+<ellipse cx="70" cy="66" rx="17" ry="20" fill="#b98560"/>
+<path d="M52 66C48 40 66 33 72 33C91 33 93 54 88 67C86 55 80 50 70 50C61 50 55 55 52 66Z" fill="#2a1a12"/>
+<ellipse cx="53" cy="68" rx="3" ry="5" fill="#b98560"/>
+</g>
+<path d="M96 108C108 106 114 112 116 124L104 128C102 120 98 118 92 118Z" fill="#3a271c"/>
+<rect x="112" y="28" width="58" height="100" rx="10" fill="#2b1d15"/>
+<rect x="116" y="34" width="50" height="88" rx="6" fill="#F6ECDF"/>
+<circle cx="141" cy="38.5" r="2" fill="#2b1d15"/>
+<g class="hr-sh"><g transform="translate(112 49) scale(.88)"><path d="M32 6L51 13V32C51 44 43 54 32 58C21 54 13 44 13 32V13Z" fill="url(#hgG)"/><path d="M32 12L45 17V32C45 41 39 49 32 52C25 49 19 41 19 32V17Z" fill="#3a271c"/><path d="M24 33L30 39L40 27" fill="none" stroke="#F6ECDF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<rect x="123" y="104" width="36" height="11" rx="5.5" fill="#0b6b4a"/><rect x="130" y="108.5" width="22" height="2" rx="1" fill="#F6ECDF"/>
+<ellipse cx="112" cy="104" rx="6" ry="9" fill="#b98560"/><ellipse cx="116" cy="92" rx="3" ry="6" fill="#b98560" transform="rotate(-12 116 92)"/>
+<g class="hr-c">
+<path d="M174 150C174 129 184 121 200 121C216 121 226 129 226 150Z" fill="#AB9263"/>
+<rect x="194" y="108" width="12" height="14" rx="5" fill="#b98560"/>
+<ellipse cx="200" cy="97" rx="13" ry="15" fill="#b98560"/>
+<path d="M187 96C184 79 196 75 201 75C214 75 216 90 213 98C211 90 207 87 200 87C194 87 189 90 187 96Z" fill="#2a1a12"/>
+</g></svg></div>
+<button type="button" class="t gold w" onclick="var i=document.getElementById('inp');i.scrollIntoView({behavior:'smooth',block:'center'});i.focus()"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/></svg><b>Scan a message or link</b><small>Get a clear verdict in seconds</small></button>
+<button type="button" class="t dk" onclick="document.getElementById('paste').click()"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1"/></svg><b>Paste</b></button>
+<button type="button" class="t dk" onclick="bn('APK')"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg><b>Check an APK</b></button>
+<button type="button" class="t lt" onclick="bn('History')"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4M12 8v4l3 2"/></svg><b>History</b><small>Past checks</small></button>
+<button type="button" class="t lt" onclick="bn('Learn')"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg><b>Learn</b><small>Spot scams</small></button>
+<a class="t dk w" href="tel:1930"><svg viewBox="0 0 24 24"><path d="M6 4h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3a2 2 0 01-2 2A16 16 0 014 6a2 2 0 012-2z"/></svg><b>Lost money? Call 1930</b><small>Official help, right away</small></a>
+</div>
+<script>function bn(t){var b=[].slice.call(document.querySelectorAll('#nav button')).find(function(x){return x.textContent.trim().indexOf(t)===0});if(b)b.click()}</script>
+ <div class="card"><div class="row seg" id="seg"></div>
+  <textarea id="inp" placeholder="Paste a link here"></textarea>
+  <div class="row hide" id="qrbox"><span class="mu wrap">Or upload a QR picture:</span><input type="file" id="qrfile" accept="image/*"></div>
+  <div class="row" id="demo"></div>
+  <div class="row"><button id="go" type="button">Scan</button><button class="alt" id="paste" type="button">Paste</button></div></div>
+ <details class="card">
+  <summary>What does the risk score mean?</summary>
+  <p><b style="color:var(--c-SAFE)">SAFE</b> - we found no warning signs. Still stay careful with unknown senders.</p>
+  <p><b style="color:var(--c-SUSPICIOUS)">SUSPICIOUS</b> - some warning signs. Do not click, pay or share details until you verify through the official website or app.</p>
+  <p><b style="color:var(--c-HIGH-RISK)">HIGH RISK</b> - several warning signs match known scam patterns. Do not open it or enter any details.</p>
+  <p><b style="color:var(--c-CRITICAL)">CRITICAL</b> - strong, repeated signs of a scam or malicious app. Do not interact with it, and report it.</p>
+  <p class="mu wrap">The score is a guide, not a guarantee. APK checks use fixed rules, not a malware-detection model. If you have lost money, call 1930.</p>
+ </details>
+</section>
+<section id="p-apk" class="hide">
+ <div class="card"><b>Demo apps</b> <span class="mu">(safe generated test files, not real malware)</span>
+  <div class="row" id="apks"></div></div>
+ <div class="card"><b>Upload an .apk</b><div class="row"><input type="file" id="file" accept=".apk"></div>
+  <button id="up" type="button">Analyse APK</button></div>
+</section>
+<section id="p-hist" class="hide">
+ <div class="card"><div class="mu" id="stats"></div>
+  <div class="row chips" id="filt"></div>
+  <div id="list"></div>
+  <div class="row"><button class="alt" id="exp" type="button">Export history</button><button class="alt" id="clr" type="button">Clear history</button></div></div>
+</section>
+<section id="p-learn" class="hide learn">
+ <div class="card"><b>Common scams in India</b><div class="mu wrap">Tap a scam to see how to spot it.</div></div>
+ <div id="callcheck"></div>
+ <div id="learnlist"></div>
+</section>
+<section id="p-help" class="hide">
+ <div class="card" id="rcard"><b>Recovery plan: help for a scam that already happened</b>
+  <div id="rcform"></div>
+  <div class="row"><button id="rcgo" type="button">Make my recovery plan</button><button class="alt" id="rcreset" type="button">Start over</button></div></div>
+ <div id="rcout"></div>
+ <div class="card"><b>Quick steps for each situation</b>
+  <div class="row" id="afterbtns"></div><div id="afterbox"></div></div>
+ <div class="card"><b>Is it a scam? 5 quick questions</b>
+  <div class="mu wrap">For calls, WhatsApp messages and offers the scanner cannot read. This is a rule-based checklist, not the AI model.</div>
+  <div id="qz"></div>
+  <div class="row"><button id="qgo" type="button">Get verdict</button><button class="alt" id="qreset" type="button">Start again</button></div>
+  <div id="qout"></div></div>
+</section>
+<div id="out"></div><div id="msg" class="err"></div>
+</main>
+<nav id="nav"></nav>
+<script src="jsQR.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){x==='class'?e.className=a[x]:x==='onclick'?e.onclick=a[x]:e.setAttribute(x,a[x])}
+ k.flat().forEach(c=>e.append(c instanceof Node?c:String(c==null?'':c)));return e}
+async function api(p,o){const r=await fetch(p,o);let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok)throw new Error((j&&j.error&&j.error.message)||('Request failed ('+r.status+')'));return j}
+async function run(fn){$('#msg').textContent='';document.body.style.cursor='progress';
+ try{await fn()}catch(e){$('#msg').textContent=e.message==='Failed to fetch'?'Cannot reach the server. Is it running?':e.message}
+ document.body.style.cursor=''}
+const col=l=>'var(--c-'+String(l).replace(' ','-')+')';
+const DOT=' \u00b7 ';
+
+/* ---------- theme ---------- */
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);$('#theme').textContent=t==='dark'?'Light':'Dark';
+ try{localStorage.setItem('secureai-theme',t)}catch(e){}}
+let t0=null;try{t0=localStorage.getItem('secureai-theme')}catch(e){}
+if(t0!=='dark'&&t0!=='light')t0=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+applyTheme(t0);
+$('#theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+/* ---------- copy / share ---------- */
+async function copyText(t){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
+ const ta=h('textarea',{style:'position:fixed;left:-9999px;top:0'});ta.value=t;document.body.append(ta);ta.focus();ta.select();
+ try{ta.setSelectionRange(0,t.length)}catch(e){}
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}
+function resultText(d){const T=s=>window.secureaiTr?window.secureaiTr(s):s;const L=[T('SecureAI scan result'),T('Risk')+': '+T(d.risk_level)+' ('+d.risk_score+'/100)',T('Checked')+': '+d.target];
+ if((d.reasons||[]).length){L.push(T('Why')+':');d.reasons.forEach(r=>L.push('- '+T(r)))}
+ L.push(T('Never share your OTP or PIN. Verify through the official app or website.'));return L.join('\n')}
+$('#paste').onclick=async()=>{$('#msg').textContent='';
+ try{if(navigator.clipboard&&navigator.clipboard.readText&&window.isSecureContext){$('#inp').value=await navigator.clipboard.readText();return}}catch(e){}
+ $('#msg').textContent='Paste button is blocked on this address. Long-press the box and choose Paste.';$('#inp').focus()};
+
+/* ---------- result card ---------- */
+function show(d){const o=$('#out');o.replaceChildren();
+ const c=h('div',{class:'card'});
+ /* RESULT-C */
+ const LV=['SAFE','SUSPICIOUS','HIGH RISK','CRITICAL'];
+ const LS={'SAFE':'We found no warning signs. Still stay careful with unknown senders.','SUSPICIOUS':'Some warning signs. Do not click, pay or share details until you verify through the official website or app.','HIGH RISK':'Several warning signs match known scam patterns. Do not open it or enter any details.','CRITICAL':'Strong, repeated signs of a scam or malicious app. Do not interact with it, and report it.'};
+ const lv=String(d.risk_level||''),lc='rs-'+lv.replace(/ /g,'-');
+ const sc=Math.max(0,Math.min(100,Number(d.risk_score)||0));
+ c.classList.add('res');
+ c.append(h('div',{class:'rs-hero '+lc},
+  h('div',{class:'rs-top'},h('div',{class:'rs-ring',style:'--p:'+sc},h('span',{},sc)),
+   h('div',{class:'rs-txt'},h('div',{class:'rs-lvl'},lv),h('div',{class:'rs-sent'},LS[lv]||''))),
+  h('div',{class:'rs-ruler'},LV.map(k=>h('div',{class:k===lv?'on':''},k)))));
+ if(d.scam_type)c.append(h('div',{class:'rs-pill'},'Scam type: '+d.scam_type));
+ c.append(h('div',{class:'mu rs-target'},d.target));
+ const ind=(d.indicators||[]).filter(x=>x&&x.label);
+ const hl=(d.highlights||[]).filter(x=>x&&x.text);
+ let signs=[],usedReasons=false;
+ if(ind.length)signs=ind.map(x=>[x.label,(typeof x.weight==='number'&&x.weight)?'+'+x.weight:'']);
+ else if(hl.length)signs=hl.map(x=>[x.text,'']);
+ else if((d.reasons||[]).length){signs=d.reasons.map(r=>[r,'']);usedReasons=true}
+ if(signs.length)c.append(h('div',{class:'rs-h'},'Signs we found'),h('div',{},signs.map(g=>h('span',{class:'rs-chip'},g[0],g[1]?h('b',{},' '+g[1]):''))));
+ if(ind.length&&hl.length)c.append(h('div',{class:'rs-h'},'Words that raised the alarm'),h('div',{},hl.map(x=>h('span',{class:'rs-chip rs-soft'},x.text))));
+ const todo=((d.what_to_do&&d.what_to_do.length)?d.what_to_do:d.recommendations)||[];
+ if(todo.length)c.append(h('div',{class:'rs-do'},h('div',{class:'rs-h'},'Do this now'),h('ol',{},todo.map(r=>h('li',{},r)))));
+ if(lv==='HIGH RISK'||lv==='CRITICAL')c.append(h('div',{class:'row'},h('a',{class:'rs-call',href:'tel:1930'},'Call 1930')));
+ const feat=((d.explanation||{}).features||[]).filter(x=>x.contribution).sort((a,b)=>Math.abs(b.contribution)-Math.abs(a.contribution)).slice(0,4);
+ const mo=h('details',{class:'rs-more'},h('summary',{},'More details'),h('div',{class:'mu'},(d.scan_type||'').toUpperCase()+DOT+(d.analysis_method||d.prediction||'')));
+ if((d.reasons||[]).length&&!usedReasons)mo.append(h('b',{},'Why'),h('ul',{},d.reasons.map(r=>h('li',{},r))));
+ if((d.recommendations||[]).length&&d.what_to_do&&d.what_to_do.length)mo.append(h('b',{},'More advice'),h('ul',{},d.recommendations.map(r=>h('li',{},r))));
+ if(feat.length)mo.append(h('b',{},'Biggest model factors'),h('div',{},feat.map(x=>h('span',{class:'chip'},x.label+' ('+(x.contribution>0?'+':'')+x.contribution+')'))));
+ c.append(mo);
+ const txt=resultText(d);
+ const dl=h('button',{class:'alt',type:'button'},'Download report');
+ dl.onclick=()=>{const body=(window.secureaiTr?window.secureaiTr('SECUREAI SCAN REPORT'):'SECUREAI SCAN REPORT')+'\r\n'+(window.secureaiTr?window.secureaiTr('Made on'):'Made on')+' '+new Date().toLocaleString()+'\r\n\r\n'+(window.secureaiTr?window.secureaiTr(txt):txt)+'\r\n\r\n'+(window.secureaiTr?window.secureaiTr('To report a scam: call 1930 or visit cybercrime.gov.in'):'To report a scam: call 1930 or visit cybercrime.gov.in');
+  const a=h('a',{href:URL.createObjectURL(new Blob(['\ufeff'+body],{type:'text/plain'})),download:'secureai_report_'+Date.now()+'.txt'});
+  document.body.append(a);a.click();a.remove()};
+ c.append(dl);
+ const sp=h('button',{class:'alt',type:'button'},'Read aloud');
+ sp.onclick=()=>{if(!window.speechSynthesis){alert('This browser cannot read aloud.');return}
+  if(speechSynthesis.speaking){speechSynthesis.cancel();sp.textContent='Read aloud';return}
+  const u=new SpeechSynthesisUtterance(txt.replace(/^- /gm,'').replace(/https?:\/\/\S+/g,'link'));
+  u.lang='en-IN';u.rate=0.9;u.onend=()=>{sp.textContent='Read aloud'};
+  sp.textContent='Stop';speechSynthesis.speak(u)};
+ c.append(sp);
+ const cb=h('button',{class:'alt',type:'button'},'Copy result');
+ cb.onclick=async()=>{const ok=await copyText(txt);cb.textContent=ok?'Copied':'Copy failed - select the text manually';setTimeout(()=>cb.textContent='Copy result',2000)};
+ const acts=h('div',{class:'row'},cb);
+ if(navigator.share){acts.append(h('button',{class:'alt',type:'button',onclick:()=>{navigator.share({title:'SecureAI scan result',text:txt}).catch(()=>{})}},'Share'))}
+ c.append(acts);
+ const fbRow=h('div',{class:'row',style:'margin-top:8px;align-items:center;flex-wrap:wrap'},h('span',{style:'margin-right:8px'},'Was this right?'));
+ const sendFb=(ans,act)=>{let dom='';
+  if(d.scan_type==='url'||d.scan_type==='qr'){try{dom=new URL(/^https?:/i.test(d.target)?d.target:'http://'+d.target).hostname}catch(e){}}
+  const say=m=>fbRow.replaceChildren(h('span',{},m));
+  fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scan_type:d.scan_type||'',risk_score:d.risk_score||0,risk_level:d.risk_level||'',answer:ans,actual:act||'',domain:dom})})
+   .then(r=>r.json()).then(j=>say(j.ok?'Thank you for your feedback.':'Could not save feedback.')).catch(()=>say('Could not save feedback.'))};
+ fbRow.append(h('button',{class:'alt',type:'button',onclick:()=>sendFb('correct','')},'Correct'),
+  h('button',{class:'alt',type:'button',onclick:()=>sendFb('wrong','scam')},'Wrong: it was a scam'),
+  h('button',{class:'alt',type:'button',onclick:()=>sendFb('wrong','safe')},'Wrong: it was safe'));
+ c.append(fbRow);
+ o.append(c);
+ if(d.risk_level==='HIGH RISK'||d.risk_level==='CRITICAL'){
+  o.append(h('div',{class:'card report'},h('b',{class:'t'},'Report this scam'),
+   h('ul',{},h('li',{},'Report online: cybercrime.gov.in'),h('li',{},'Helpline: 1930 (call from your phone)'),
+    h('li',{},'If you already paid or shared an OTP, call 1930 and your bank immediately.')),h('div',{class:'row'},h('button',{type:'button',onclick:()=>recoverFrom(d)},'Get my recovery plan'))))}
+ o.scrollIntoView({behavior:'smooth'})}
+
+/* ---------- scan tab ---------- */
+let mode='url';const modes={url:['Link','Paste a link here'],message:['Message','Paste the message text here'],qr:['QR text','Paste the text decoded from a QR code, or upload a QR picture']};
+const demos={url:['https://www.wikipedia.org','http://secure-paypal.login.verify-account.example-demo.tk/signin','http://192.0.2.45/bank/verify.php'],
+ message:['URGENT: Your SBI account is blocked. Verify now at http://sbi-kyc-update.example-demo.tk/login OTP 482913','Hi, are we meeting for lunch tomorrow?'],qr:['hello there','upi://pay?pa=x@y&am=100']};
+function setMode(m){mode=m;$('#inp').placeholder=modes[m][1];$('#qrbox').classList.toggle('hide',m!=='qr');
+ $('#seg').replaceChildren(...Object.keys(modes).map(k=>h('button',{class:k===m?'on':'',type:'button',onclick:()=>setMode(k)},modes[k][0])));
+ $('#demo').replaceChildren(...demos[m].map(t=>h('button',{class:'alt',type:'button',onclick:()=>{$('#inp').value=t}},t.length>28?t.slice(0,26)+'...':t)))}
+async function scanNow(){const v=$('#inp').value.trim();if(!v)throw new Error('Please enter something to scan.');
+ const key=(mode==='url'&&/\s/.test(v))?['scan-message','text']:{url:['scan-url','url'],message:['scan-message','text'],qr:['scan-qr','payload']}[mode];
+ show(await api('/api/'+key[0],{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({[key[1]]:v})}))}
+$('#go').onclick=()=>run(scanNow);
+
+/* ---------- QR picture upload ---------- */
+function decodeQR(file){return new Promise((res,rej)=>{
+ if(typeof jsQR==='undefined'){rej(new Error('QR reader file (jsQR.js) did not load. Check that web\\jsQR.js exists.'));return}
+ const img=new Image();const url=URL.createObjectURL(file);
+ img.onload=()=>{URL.revokeObjectURL(url);
+  const m=Math.min(1,1000/Math.max(img.width,img.height));
+  const w=Math.max(1,Math.round(img.width*m)),hh=Math.max(1,Math.round(img.height*m));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=hh;
+  const cx=cv.getContext('2d');cx.drawImage(img,0,0,w,hh);
+  const d=cx.getImageData(0,0,w,hh);const r=jsQR(d.data,w,hh);
+  if(r&&r.data)res(r.data);else rej(new Error('No QR code found in this picture. Try a clearer, closer picture.'))};
+ img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Could not open that picture. Use a JPG or PNG.'))};
+ img.src=url})}
+$('#qrfile').onchange=()=>run(async()=>{const f=$('#qrfile').files[0];if(!f)return;
+ try{$('#inp').value=await decodeQR(f)}finally{$('#qrfile').value=''}
+ await scanNow()});
+
+/* ---------- APK tab ---------- */
+$('#apks').replaceChildren(...['benign_notes','caution_social','malicious_pattern'].map(k=>h('button',{class:'alt',type:'button',onclick:()=>run(async()=>show(await api('/api/demo/apk/'+k,{method:'POST'})))},k.replace('_',' '))));
+$('#up').onclick=()=>run(async()=>{const f=$('#file').files[0];if(!f)throw new Error('Choose an .apk file first.');const fd=new FormData();fd.append('file',f);
+ show(await api('/api/analyze-apk',{method:'POST',body:fd}))});
+
+/* ---------- history tab ---------- */
+let histData=[],histFilter='ALL';
+const FILTERS=['ALL','SAFE','SUSPICIOUS','HIGH RISK','CRITICAL'];
+function drawBars(){
+ let b=document.getElementById('riskbars');
+ if(!b){b=h('div',{style:'margin:8px 0'});b.id='riskbars';$('#filt').before(b)}
+ const lv=['SAFE','SUSPICIOUS','HIGH RISK','CRITICAL'];
+ const n=lv.map(k=>histData.filter(i=>i.risk_level===k).length);
+ const mx=Math.max(1,...n);
+ b.replaceChildren(...lv.map((k,j)=>h('div',{style:'display:flex;align-items:center;margin:3px 0;font-size:13px'},
+  h('span',{style:'width:90px'},k),
+  h('div',{style:'height:14px;border-radius:7px;background:'+col(k)+';width:'+Math.round(n[j]/mx*60)+'%;min-width:'+(n[j]?4:0)+'px'}),
+  h('b',{style:'margin-left:8px'},String(n[j])))))}
+function drawHist(){drawBars();
+ $('#filt').replaceChildren(...FILTERS.map(k=>h('button',{class:k===histFilter?'on':'',type:'button',onclick:()=>{histFilter=k;drawHist()}},k==='ALL'?'All':k)));
+ const items=histData.filter(i=>histFilter==='ALL'||i.risk_level===histFilter);
+ $('#list').replaceChildren(...(items.length?items:[h('div',{class:'mu'},histData.length?'No scans at this level.':'No scans yet.')]).map(i=>i.id?h('div',{class:'hist',onclick:()=>run(async()=>show(await api('/api/history/'+i.id)))},
+  h('div',{},h('div',{class:'mu'},(i.target||'').slice(0,60)),h('small',{class:'mu'},(i.scan_type||'')+DOT+String(i.created_at||'').replace('T',' ').slice(0,16))),
+  h('b',{style:'color:'+col(i.risk_level)},i.risk_score+' '+i.risk_level)):i))}
+async function loadHist(){const [s,l]=await Promise.all([api('/api/stats'),api('/api/history?limit=50')]);
+ $('#stats').textContent=s.total_scans+' scans'+DOT+s.threats+' threats'+DOT+'security score '+s.security_score;
+ histData=Array.isArray(l)?l:[];drawHist()}
+function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+$('#exp').onclick=()=>run(async()=>{if(!histData.length)throw new Error('No history to export yet.');
+ const rows=[['time','type','target','score','level']].concat(histData.map(i=>[i.created_at,i.scan_type,i.target,i.risk_score,i.risk_level]));
+ const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+ const a=h('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:'secureai_history.csv'});
+ document.body.append(a);a.click();a.remove()});
+$('#clr').onclick=()=>run(async()=>{if(confirm('Delete all scan history?')){await api('/api/history',{method:'DELETE'});await loadHist();$('#out').replaceChildren()}});
+
+/* ---------- learn tab ---------- */
+const LEARN=[
+ ['Fake KYC or account-blocked message','A text says your bank account, wallet or SIM will be blocked unless you update KYC today.','It has a deadline, a link that is not your bank\'s official site, and asks for card, OTP or PAN details. Banks do not ask for these over SMS links.'],
+ ['UPI collect request','Someone sends a "collect" request, or asks you to enter your UPI PIN to receive money.','You never enter a PIN to receive money. If a request asks for your PIN, decline it.'],
+ ['OTP fraud','A caller says they are from your bank, a courier or a government office and asks you to read out an OTP.','An OTP is only for you. No real bank or company will ask you to share it.'],
+ ['Fake job offer','A message offers high pay for easy work, such as liking videos or typing, and asks for a fee or deposit first.','You are asked to pay to get a job, or the "company" only contacts you on WhatsApp or Telegram.'],
+ ['Fake loan app','An app offers instant loans with no documents, then asks for contacts, photos and storage access.','It asks for permissions it does not need, and later threatens you or messages your contacts.'],
+ ['Fake delivery link','A text says your parcel is stuck and you must pay a small fee through a link.','You were not expecting a parcel, and the link is not from the courier\'s official website.'],
+ ['Digital arrest or fake police call','A caller says they are from the police, CBI, customs or a court. They claim a parcel or your Aadhaar is linked to a crime, keep you on a video call, and say you are under digital arrest until you pay.','There is no such thing as digital arrest in India. Real police and courts never arrest anyone over a call, never ask for money to close a case, and never tell you to stay on video and not tell your family. Hang up and call 1930.'],
+ ['QR code scam','Someone asks you to scan a QR code to receive money, or a QR sticker is placed over a shop\'s real one.','Scanning a QR code is only needed to pay. If you are told to scan to receive money, it is a scam.']
+];
+$('#learnlist').replaceChildren(...LEARN.map(x=>h('details',{class:'card'},h('summary',{},x[0]),h('p',{},x[1]),h('p',{class:'spot'},'How to spot it: '+x[2]))));
+
+/* ---------- call check ---------- */
+(function(){
+ const Q=[
+  'Did the caller say they are from the police, CBI, customs, a court or a government office?',
+  'Did they say you, your Aadhaar, your SIM or a parcel is linked to a crime?',
+  'Did they tell you to stay on the call or on video, or not to tell anyone?',
+  'Did they ask you to move money, share an OTP, or pay for a "verification"?',
+  'Did they send an official-looking notice or ID by WhatsApp or video?'];
+ const ans=Array(Q.length).fill(null);
+ const box=$('#callcheck');
+ function verdict(){
+  const yes=ans.filter(a=>a===true).length;
+  let lvl,col,txt;
+  if(yes>=3){lvl='Very likely a digital arrest scam';col='var(--c-CRITICAL)'}
+  else if(yes===2||ans[3]===true){lvl='Suspicious';col='var(--c-SUSPICIOUS)'}
+  else{lvl='Few warning signs, but stay careful';col='var(--c-SAFE)'}
+  txt=['Hang up. No real police or agency arrests you by video call or takes money to "clear" you.',
+   'Do not share OTPs, bank details or Aadhaar, and do not transfer any money.',
+   'If you have lost money, call 1930 at once and report at cybercrime[.]gov[.]in (type the address yourself).',
+   'Tell a family member or friend about the call.'];
+  return h('div',{},h('p',{},h('b',{style:'color:'+col},lvl),' ('+yes+' of '+Q.length+' answered Yes)'),
+   ...txt.map(t=>h('p',{},t)),
+   h('p',{class:'mu wrap'},'This is an awareness check, not a detector. When in doubt, hang up and call the official number yourself.'));
+ }
+ function draw(){
+  const done=ans.every(a=>a!==null);
+  box.replaceChildren(h('div',{class:'card'},h('b',{},'Got a suspicious call?'),
+   h('div',{class:'mu wrap'},'Answer 5 quick questions about the call.'),
+   ...Q.map((q,i)=>h('div',{class:'row'},h('span',{class:'wrap'},(i+1)+'. '+q),
+     h('button',{type:'button',class:ans[i]===true?'':'alt',onclick:()=>{ans[i]=true;draw()}},'Yes'),
+     h('button',{type:'button',class:ans[i]===false?'':'alt',onclick:()=>{ans[i]=false;draw()}},'No'))),
+   done?verdict():h('p',{class:'mu wrap'},ans.filter(a=>a!==null).length+' of '+Q.length+' answered'),
+   h('div',{class:'row'},h('button',{type:'button',class:'alt',onclick:()=>{ans.fill(null);draw()}},'Start again'))));
+ }
+ draw();
+})();
+
+/* ---------- help tab ---------- */
+const AFTER={
+ 'I paid money':['Call 1930 right now. The sooner you report, the better the chance of holding the money.','Call your bank and ask them to block your card or UPI and flag the payment.','Report on cybercrime.gov.in.','Save screenshots, the transaction ID, and the scammer\'s number or UPI ID.','Do not send more money, even if they promise a refund.'],
+ 'I shared OTP, PIN or card details':['Call your bank now and ask them to block the card, UPI and net banking.','Call 1930 and report on cybercrime.gov.in.','Change your net banking password and UPI PIN from a safe phone.','Check your recent transactions and tell the bank about any you do not recognise.'],
+ 'I clicked a link':['Close the page and do not enter anything on it.','If you typed a password, change it now, and change it anywhere else you use it.','If you typed card or bank details, call your bank right away.','Turn on two-step verification for your email and bank accounts.','Report the link on cybercrime.gov.in.'],
+ 'I installed an app':['Turn on airplane mode so the app cannot send your data.','Uninstall the app in Settings, Apps. If it will not uninstall, remove its device-admin access in Settings first, or ask a trusted person or a phone shop.','Change your important passwords from a different, safe device.','Check your bank and UPI for payments you did not make, and call your bank if you see any.','Call 1930 and report on cybercrime.gov.in.']
+};
+let afterSel=null;
+function drawAfter(){
+ $('#afterbtns').replaceChildren(...Object.keys(AFTER).map(k=>h('button',{class:k===afterSel?'':'alt',type:'button',onclick:()=>{afterSel=k;drawAfter()}},k)));
+ $('#afterbox').replaceChildren(...(afterSel?[h('ol',{},AFTER[afterSel].map(x=>h('li',{},x)))]:[h('div',{class:'mu wrap'},'Pick what happened to see what to do now.')]))}
+const QZ=['Did they ask for an OTP, PIN, CVV or password?','Are they rushing you, or threatening to block, fine or arrest you?','Did they ask you to pay money first to get a prize, job, loan or refund?','Did they ask you to install an app, scan a QR code, or approve a request to receive money?','Did it come unexpectedly, from someone you do not know or who claims to be a bank, police or courier?'];
+let qa=[null,null,null,null,null];
+function drawQuiz(){
+ $('#qz').replaceChildren(...QZ.map((q,i)=>h('div',{class:'q'},h('div',{},(i+1)+'. '+q),
+  h('div',{class:'row'},['Yes','No'].map(a=>h('button',{class:qa[i]===a?'':'alt',type:'button',onclick:()=>{qa[i]=a;drawQuiz()}},a))))))}
+const QV=[
+ ['SAFE','No warning signs in your answers','Still verify through the official app, website or number before you pay or share anything.'],
+ ['SUSPICIOUS','Be careful','One warning sign. Do not pay or share details until you verify through the official app, website or number.'],
+ ['HIGH RISK','Very likely a scam','Stop. Do not pay, install or share anything. Contact the real company on its official number.'],
+ ['CRITICAL','This is almost certainly a scam','Stop all contact. Do not pay, install or share anything. Block the sender and report it.']];
+$('#qgo').onclick=()=>{
+ if(qa.includes(null)){$('#msg').textContent='Answer all 5 questions first.';return}
+ $('#msg').textContent='';
+ const yes=qa.filter(x=>x==='Yes').length;
+ let s=yes>=3?3:yes;
+ if(qa[0]==='Yes'||qa[2]==='Yes')s=Math.max(s,2);
+ const v=QV[s];
+ const c=h('div',{class:'card'},h('div',{class:'lvl',style:'color:'+col(v[0])},v[0]+': '+v[1]),h('p',{},v[2]),
+  h('div',{class:'mu wrap'},yes+' of 5 warning signs.'));
+ if(s>=2)c.append(h('ul',{},h('li',{},'Report online: cybercrime.gov.in'),h('li',{},'Helpline: 1930 (call from your phone)')));
+ $('#qout').replaceChildren(c);c.scrollIntoView({behavior:'smooth'})};
+$('#qreset').onclick=()=>{qa=[null,null,null,null,null];$('#qout').replaceChildren();$('#msg').textContent='';drawQuiz()};
+/* ---------- recovery planner ---------- */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const p2=n=>String(n).padStart(2,'0');
+function fmtDT(d){return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+', '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function fmtD(d){return DAYN[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
+function addWork(d,n){const x=new Date(d.getTime());let k=0;while(k<n){x.setDate(x.getDate()+1);const w=x.getDay();if(w!==0&&w!==6)k++}return x}
+const SIT=[['pay','I sent money (UPI, card, net banking or cash)'],['cred','I shared an OTP, PIN, CVV or password'],['link','I clicked a link or opened a page and typed details'],['app','I installed an app or APK'],['id','I shared Aadhaar, PAN or other ID documents'],['acct','My WhatsApp, email or social media account was taken over']];
+let rcTasks=[],rcDone={},rcPlanText='';
+function rcField(label,el){return h('label',{class:'fld'},h('span',{class:'mu wrap'},label),el)}
+function rcBuild(){
+ const a=[h('div',{class:'mu wrap'},'Do not type your OTP, PIN, CVV or full card number here. Nothing you type is sent anywhere or saved.'),
+  h('div',{class:'fld'},h('span',{class:'mu wrap'},'1. What happened? Tick all that apply.'))];
+ SIT.forEach(([k,t])=>a.push(h('label',{class:'chk'},h('input',{type:'checkbox',id:'rc-s-'+k}),t)));
+ a.push(rcField('2. When did it happen? (leave empty if unsure)',h('input',{type:'datetime-local',id:'rc-when'})));
+ a.push(rcField('3. Amount lost in rupees (if any)',h('input',{type:'text',id:'rc-amt',placeholder:'for example 5000'})));
+ a.push(rcField('4. How did you pay?',h('select',{id:'rc-how'},['UPI','Debit or credit card','Net banking','Wallet','Cash or other'].map(x=>h('option',{value:x},x)))));
+ a.push(rcField('5. Your bank',h('input',{type:'text',id:'rc-bank',placeholder:'bank name'})));
+ a.push(rcField('6. Last 4 digits of your account or card',h('input',{type:'text',id:'rc-l4',maxlength:'4',placeholder:'last 4 digits only'})));
+ a.push(rcField('7. Transaction ID or UTR (from your bank SMS or UPI app)',h('input',{type:'text',id:'rc-txn'})));
+ a.push(rcField('8. The scammer\'s phone number, UPI ID, account or link',h('input',{type:'text',id:'rc-sc'})));
+ a.push(rcField('9. What happened, in a sentence or two (optional)',h('textarea',{id:'rc-desc'})));
+ $('#rcform').replaceChildren(...a)}
+function rcVal(id){const e=$('#'+id);return e?e.value.trim():''}
+function rcProg(){const n=rcTasks.filter(([id])=>rcDone[id]).length;$('#rcprog').textContent=n+' of '+rcTasks.length+' done'}
+function rcDrawTasks(){
+ $('#rctasks').replaceChildren(...rcTasks.map(([id,t],i)=>{const cb=h('input',{type:'checkbox'});cb.checked=!!rcDone[id];
+  cb.onchange=()=>{rcDone[id]=cb.checked;rcProg()};return h('label',{class:'chk'},cb,(i+1)+'. '+t)}));rcProg()}
+function rcDoc(title,text,rows){const ta=h('textarea',{class:'doc',rows:String(rows)});ta.value=text;
+ const b=h('button',{class:'alt',type:'button'},'Copy');
+ b.onclick=async()=>{const ok=await copyText(ta.value);b.textContent=ok?'Copied':'Copy failed - select the text manually';setTimeout(()=>b.textContent='Copy',2000)};
+ return h('div',{class:'card'},h('b',{},title),h('div',{class:'mu wrap'},'Fill the [brackets], then copy. You can edit the text.'),ta,h('div',{class:'row'},b))}
+function rcGo(){
+ const s={};SIT.forEach(([k])=>{s[k]=$('#rc-s-'+k).checked});
+ if(!Object.values(s).some(Boolean)){$('#msg').textContent='Tick at least one thing that happened.';return}
+ $('#msg').textContent='';
+ const wr=rcVal('rc-when'),when=wr?new Date(wr):null,okW=!!(when&&!isNaN(when.getTime()));
+ const amt=rcVal('rc-amt'),how=rcVal('rc-how'),bank=rcVal('rc-bank'),l4=rcVal('rc-l4'),txn=rcVal('rc-txn'),sc=rcVal('rc-sc'),desc=rcVal('rc-desc');
+ const ph=(v,p)=>v||('['+p+']');
+ const whenTxt=okW?fmtDT(when):'[date and time]';
+ const now=new Date();let hrs=okW?(now.getTime()-when.getTime())/36e5:null;if(hrs!==null&&hrs<0)hrs=0;
+ let urg=null;
+ if(s.pay){
+  if(hrs===null)urg=['now','Call 1930 right now. Every hour you wait lowers the chance of holding the money.'];
+  else if(hrs<1)urg=['now','It has been under an hour. This is the best time. Call 1930 right now.'];
+  else if(hrs<=4)urg=['now','About '+Math.round(hrs)+' hour(s) have passed. Reporting within about 4 hours is still strongly advised. Call 1930 right now.'];
+  else if(hrs<24)urg=['high','About '+Math.round(hrs)+' hours have passed. Call 1930 right now. Money can sometimes still be held, but each hour lowers the chance.'];
+  else urg=['high','About '+Math.floor(hrs/24)+' day(s) have passed. Report anyway. The police complaint and the bank dispute still count, but the chance of holding the money is lower.']}
+ else if(s.cred)urg=['high','You shared secret codes or passwords. Block your card, UPI and net banking now, before any money leaves your account.'];
+ let dl='';
+ if(s.pay||s.cred){const d3=addWork(okW?when:now,3);
+  dl=d3.getTime()<now.getTime()?'The 3-working-day window for reporting to your bank may already have passed. Report to your bank today anyway. Your liability can still be limited if you report within 4 to 7 working days, and after that it depends on the bank\'s policy.'
+   :'Report to your bank in writing by '+fmtD(d3)+' (3 working days). Reporting within 3 working days gives the strongest protection under RBI rules when the fault was not yours. If you shared an OTP or PIN, you bear the loss until you report, so report now. Bank holidays are not counted here, so treat this as the latest date.'}
+ const T=[];
+ T.push(['ev','Save evidence first. Screenshot the chats, the scammer\'s number or UPI ID, the payment receipt, bank SMS alerts and any link or app. Do not delete anything.']);
+ if(s.pay)T.push(['c1930','Call 1930 and read out the details in the 1930 script below. Write down the reference ID they give you.']);
+ if(s.pay||s.cred){
+  T.push(['bank','Call your bank\'s fraud line, or use its app, to block the card, UPI and net banking. Ask for a complaint number.']);
+  T.push(['portal','File the full complaint on cybercrime.gov.in (financial fraud) and attach your evidence.']);
+  T.push(['letter','Send the letter below to your bank by email or at the branch, and keep the receipt or acknowledgement.']);
+  T.push(['susp','On cybercrime.gov.in, use Report Suspect for the scammer\'s number, UPI ID, account or link.'])}
+ if(s.cred&&!s.pay)T.push(['mon','Watch your account closely. If any money leaves, call 1930 at once.']);
+ if(s.cred)T.push(['pw','From a different, clean device, change your net banking password, UPI PIN and card PIN, and any password you shared or reuse.']);
+ if(s.link)T.push(['lnk','Close the page. Change the password of any site where you typed it, and anywhere you reuse it. If you typed card or bank details, tell your bank now.']);
+ if(s.app)T.push(['app','Turn on airplane mode. Uninstall the app (remove its device-admin access first if it blocks you). Scan the phone, change important passwords from another device, and factory reset if the app returns.']);
+ if(s.id)T.push(['id','Lock your Aadhaar biometrics on the official UIDAI site or app, and check your credit report for loans you did not take. Confirm the official address before using any link.']);
+ if(s.acct)T.push(['acct','Recover the account through the official recovery page, change its password, log out all other devices, turn on two-step verification, and warn your contacts not to trust messages from you.']);
+ if(s.pay||s.cred)T.push(['watch','For the next 30 days, check your bank and UPI statements often and report any payment you do not recognise.']);
+ T.push(['norec','Do not pay anyone who offers to recover your money. Real recovery goes through 1930, the portal and your bank, and none of them charge a fee.']);
+ rcTasks=T;rcDone={};
+ const sl=[];
+ if(s.pay)sl.push('I was cheated into sending money');
+ if(s.cred)sl.push('I was tricked into sharing an OTP, PIN, CVV or password');
+ if(s.link)sl.push('I opened a fraudulent link and entered details');
+ if(s.app)sl.push('I installed a fraudulent app');
+ if(s.id)sl.push('I shared my ID documents');
+ if(s.acct)sl.push('One of my accounts was taken over');
+ const what=(desc?desc.replace(/[.\s]+$/,'')+'. ':'')+sl.join('; ')+'.';
+ const out=$('#rcout');out.replaceChildren();
+ const c=h('div',{class:'card'});
+ if(urg)c.append(h('div',{class:'lvl',style:'color:'+col(urg[0]==='now'?'CRITICAL':'HIGH RISK')},'Do this now'),h('p',{},urg[1]));
+ if(dl)c.append(h('p',{},dl));
+ c.append(h('b',{},'Your action plan'),h('div',{class:'mu wrap',id:'rcprog'}),h('div',{id:'rctasks'}));
+ out.append(c);rcDrawTasks();
+ let script='',letter='';
+ if(s.pay){script=['Report to 1930 - online financial fraud','Name: [your name]   Mobile: [your mobile number]','District: [your district]   Nearest police station: [police station]','Date and time of fraud: '+whenTxt,'Amount lost: '+(amt?'Rs '+amt:'[amount]'),'Paid through: '+how,'Bank: '+ph(bank,'bank name')+'   Account or card ending: '+ph(l4,'last 4 digits'),'Transaction ID(s): '+ph(txn,'transaction ID'),'Scammer contact (number, UPI ID or link): '+ph(sc,'scammer number, UPI ID or link'),'What happened: '+what].join('\n');
+  out.append(rcDoc('Script for 1930',script,10))}
+ if(s.pay||s.cred){
+  letter=['To,','The Branch Manager and Nodal Officer (Customer Grievance)',ph(bank,'bank name'),'','Subject: Fraud report - request to block, hold funds and investigate','','Respected Sir or Madam,','',
+   'I hold an account or card ending '+ph(l4,'last 4 digits')+' with your bank. '+(s.pay?'On '+whenTxt+', I was cheated by a fraudster and Rs '+(amt||'[amount]')+' was debited through '+how+' (transaction ID: '+ph(txn,'transaction ID')+').':'On '+whenTxt+', I was cheated by a fraudster. No money has been debited so far.'),
+   what,'The fraudster contacted me from: '+ph(sc,'scammer number, UPI ID or link')+'.',
+   'I have reported this to the cyber crime helpline 1930 or the National Cyber Crime Reporting Portal (reference number: [reference number]).','',
+   'I request you to:','1. Block my card, UPI and net banking to prevent further loss.',
+   s.pay?'2. Contact the receiving bank and place a hold on the funds through the cyber fraud reporting system.':'2. Put alerts on my account and call me before approving any unusual transaction.',
+   '3. Investigate and give me a written acknowledgement with a complaint number.',
+   s.pay?'4. Reverse or credit the amount wherever it applies under the RBI circular on Customer Protection - Limiting Liability of Customers in Unauthorised Electronic Banking Transactions (2017), and tell me in writing the basis of your decision.':'4. Confirm in writing what steps you have taken.',
+   '','Date: '+fmtD(now),'Name: [your name]','Mobile: [your mobile number]'].join('\n');
+  out.append(rcDoc('Letter to your bank',letter,16))}
+ rcPlanText=function(){return ['SECUREAI RECOVERY PLAN','Made on '+fmtDT(new Date()),''].concat(urg?[urg[1],'']:[],dl?[dl,'']:[],['ACTION PLAN'],rcTasks.map(([id,t],i)=>'['+(rcDone[id]?'x':' ')+'] '+(i+1)+'. '+t),['',script?'SCRIPT FOR 1930\n'+script+'\n':'',letter?'LETTER TO YOUR BANK\n'+letter:'']).join('\n')};
+ const dlb=h('button',{class:'alt',type:'button'},'Download my plan');
+ dlb.onclick=()=>{const a=h('a',{href:URL.createObjectURL(new Blob([rcPlanText()],{type:'text/plain'})),download:'secureai_recovery_plan.txt'});document.body.append(a);a.click();a.remove()};
+ out.append(h('div',{class:'row'},dlb));
+ out.scrollIntoView({behavior:'smooth'})}
+$('#rcgo').onclick=rcGo;
+$('#rcreset').onclick=()=>{rcBuild();$('#rcout').replaceChildren();$('#msg').textContent='';rcTasks=[];rcDone={}};
+function recoverFrom(d){tab('help');const e=$('#rc-sc');if(e)e.value=d.target||'';const c=$('#rcard');if(c)c.scrollIntoView({behavior:'smooth'})}
+rcBuild();
+drawAfter();drawQuiz();
+
+/* ---------- tabs ---------- */
+const tabs=[['scan','Scan'],['apk','APK'],['hist','History'],['learn','Learn'],['help','Help']];
+function tab(t){tabs.forEach(([k])=>$('#p-'+k).classList.toggle('hide',k!==t));
+ $('#nav').replaceChildren(...tabs.map(([k,n])=>h('button',{class:k===t?'on':'',type:'button',onclick:()=>tab(k)},n)));$('#out').replaceChildren();$('#msg').textContent='';
+ if(t==='hist')run(loadHist)}
+setMode('url');tab('scan');
+</script><script>
+/* TABS-I */
+(function(){try{
+var n=0,bar=document.createElement('div');bar.id='ldbar';document.body.appendChild(bar);
+var of=window.fetch;if(!of)return;
+window.fetch=function(){n++;bar.className='on';var p=of.apply(this,arguments);
+var done=function(){n=Math.max(0,n-1);if(!n)bar.className=''};
+try{p.then(done,done)}catch(e){done()}return p};
+}catch(e){}})();
+</script>
+<script src="lang.js"></script><script src="extras.js"></script><script>/* STYLE-N */(function(){try{
+var h=document.querySelector('header');
+if(h&&!h.querySelector('.chip-n')){if(getComputedStyle(h).position==='static'){h.style.position='relative';}
+var c=document.createElement('span');c.className='chip-n';c.textContent='Protected';h.appendChild(c);}
+var b=document.getElementById('bento');
+var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(b&&!calm&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+Array.prototype.forEach.call(b.children,function(el){el.classList.add('rv');io.observe(el);});
+setTimeout(function(){Array.prototype.forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});},2500);}
+}catch(e){}})();</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body></html>

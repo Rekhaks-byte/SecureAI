@@ -1,0 +1,28 @@
+/* RESULT-C */
+.res .rs-hero{--rc:#ff8a5c;background:#3a271c;border:1px solid #5a4030;color:#F6ECDF;border-radius:18px;padding:16px;margin:0 0 12px}
+.res .rs-hero.rs-SAFE{--rc:#4fd69a}
+.res .rs-hero.rs-SUSPICIOUS{--rc:#f2b73c}
+.res .rs-hero.rs-HIGH-RISK{--rc:#ff8a5c}
+.res .rs-hero.rs-CRITICAL{--rc:#ff6b8f}
+.res .rs-top{display:flex;align-items:center;gap:14px}
+.res .rs-ring{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc) calc(var(--p)*1%),rgba(246,236,223,.18) 0)}
+.res .rs-ring span{width:72px;height:72px;border-radius:50%;background:#3a271c;display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff}
+.res .rs-lvl{font-size:22px;font-weight:800;letter-spacing:.3px;color:var(--rc)}
+.res .rs-sent{margin-top:4px;font-size:15px;line-height:1.4;color:#F6ECDF}
+.res .rs-ruler{display:flex;gap:4px;margin-top:14px}
+.res .rs-ruler div{flex:1;text-align:center;font-size:10px;font-weight:700;letter-spacing:.2px;padding:7px 2px;border-radius:8px;background:rgba(246,236,223,.12);color:#cdbba5}
+.res .rs-ruler div.on{background:var(--rc);color:#2a1a10}
+.res .rs-pill{display:inline-block;margin:2px 0 6px;padding:6px 12px;border-radius:14px;background:#3a271c;color:#F6ECDF;font-weight:700}
+.res .rs-target{margin:4px 0 12px}
+.res .rs-h{font-weight:800;margin:12px 0 6px;font-size:16px}
+.res .rs-chip{display:inline-block;margin:3px 4px 3px 0;padding:6px 12px;border-radius:99px;background:#EDDECD;border:1px solid #AB9263;color:#3a271c;font-weight:600;font-size:14px;line-height:1.3;max-width:100%}
+.res .rs-chip b{color:#7a4a00}
+.res .rs-chip.rs-soft{background:transparent;font-weight:500}
+.res .rs-do{margin:14px 0;padding:14px 16px;border-radius:16px;background:#EDDECD;color:#3a271c;border:1px solid #d9c8b2}
+.res .rs-do .rs-h{margin-top:0}
+.res .rs-do ol{margin:6px 0 0;padding-left:22px}
+.res .rs-do li{margin:6px 0;line-height:1.45;font-size:16px}
+.res a.rs-call{display:inline-block;min-height:48px;padding:13px 22px;border-radius:14px;background:#1f7a4d !important;color:#fff !important;font-weight:800;font-size:17px;text-decoration:none !important}
+.res .rs-more{margin:10px 0}
+.res .rs-more summary{cursor:pointer;font-weight:700;padding:6px 0}
+/* END RESULT-C */

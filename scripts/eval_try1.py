@@ -1,0 +1,74 @@
+"""Website-split evaluation of the link model. Read-only: saves no model, changes no data."""
+import sys, re, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def host_of(u):
+    u = re.sub(r"^https?://", "", str(u), flags=re.I)
+    h = re.split(r"[/?#]", u, maxsplit=1)[0].lower()
+    return h[4:] if h.startswith("www.") else h
+
+
+def main():
+    import numpy as np
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.model_selection import GroupShuffleSplit
+    from sklearn.metrics import (accuracy_score, precision_score, recall_score,
+                                 f1_score, roc_auc_score, confusion_matrix)
+    import train_models_v2 as t
+    from app.ml.features import feature_vector
+
+    t0 = time.time()
+    df, path, _ = t.load()
+    print("Rows built:", len(df), flush=True)
+    feats, ok = [], []
+    for u in df["url"]:
+        try:
+            feats.append(feature_vector(u))
+            ok.append(True)
+        except Exception:
+            ok.append(False)
+    df = df[np.array(ok)]
+    X = np.array(feats)
+    y = df["y"].values
+    groups = df["url"].map(host_of).values
+    print("Rows with features:", len(y), "| websites:", len(set(groups)),
+          "| %.0f s" % (time.time() - t0), flush=True)
+
+    gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
+    tr, te = next(gss.split(X, y, groups))
+    overlap = len(set(groups[tr]) & set(groups[te]))
+    print("SELF-TEST websites in both train and test (must be 0):", overlap, flush=True)
+    if overlap != 0:
+        print("ERROR: split is not clean")
+        return
+    print("Train rows:", len(tr), "| Test rows:", len(te),
+          "| test phishing:", int(y[te].sum()), flush=True)
+
+    print("Training Random Forest (same settings as before)...", flush=True)
+    m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=63, class_weight="balanced",
+                               random_state=42)
+    m.fit(X[tr], y[tr])
+    pred = m.predict(X[te])
+    proba = m.predict_proba(X[te])[:, 1]
+    print("SITE-SPLIT RESULT")
+    print("accuracy  %.4f" % accuracy_score(y[te], pred))
+    print("precision %.4f" % precision_score(y[te], pred))
+    print("recall    %.4f" % recall_score(y[te], pred))
+    print("F1        %.4f" % f1_score(y[te], pred))
+    print("AUC       %.4f" % roc_auc_score(y[te], proba))
+    print("confusion [[TN,FP],[FN,TP]]:", confusion_matrix(y[te], pred).tolist())
+    print("EVAL OK | total %.0f s" % (time.time() - t0))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print("ERROR:", e)

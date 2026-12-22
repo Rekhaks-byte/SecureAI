@@ -1,0 +1,18 @@
+1. 36 SUSPICIOUS
+Traffic challan pending Rs 500. Pay now to avoid court notice: http://echallan-pay.example-fines.com/pay
+
+2. 66 HIGH RISK
+SBI KYC expired. Update now or your account will be blocked today: http://sbi-kyc-update.verify-login.com/verify
+
+3. 10 SAFE
+Your OTP is 482913. Do not share it with anyone. - SBI
+
+4. 15 SAFE
+Your parcel is out for delivery today. Track it in the courier app.
+
+5. 50 SUSPICIOUS
+This is CBI officer. A parcel in your name has drugs. You are under digital arrest. Stay on video call and do not tell anyone.
+
+6. 35 SUSPICIOUS
+Your vehicle has a pending traffic challan of Rs 500. Pay immediately to avoid legal action.
+
